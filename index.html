@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FutZone | Tienda de Fútbol</title>
+  <style>
+    :root{
+      --red:#d90429;
+      --red-dark:#b10321;
+      --blue:#1d3557;
+      --dark:#111827;
+      --gray:#f4f4f4;
+      --green:#25d366;
+      --yellow:#ffb703;
+      --white:#fff;
+      --shadow:0 10px 25px rgba(0,0,0,.12);
+      --radius:18px;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#f7f7f9;
+      color:#222;
+    }
+
+    /* HEADER */
+    header{
+      position:sticky;
+      top:0;
+      z-index:1200;
+      background:linear-gradient(90deg,var(--red),var(--blue));
+      color:white;
+      box-shadow:0 4px 15px rgba(0,0,0,.18);
+    }
+
+    .topbar{
+      max-width:1300px;
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:15px;
+      padding:16px;
+      flex-wrap:wrap;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .brand img{
+      width:56px;
+      height:56px;
+      object-fit:cover;
+      border-radius:50%;
+      background:#fff;
+      padding:6px;
+    }
+
+    .brand h1{
+      font-size:1.9rem;
+      margin-bottom:2px;
+    }
+
+    .brand p{
+      font-size:.95rem;
+      opacity:.95;
+    }
+
+    .header-actions{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .header-btn{
+      border:none;
+      border-radius:12px;
+      padding:10px 14px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:.25s;
+    }
+
+    .cart-open-btn{
+      background:#111;
+      color:#fff;
+    }
+
+    .cart-open-btn:hover{
+      transform:translateY(-2px);
+    }
+
+    .whats-btn{
+      background:var(--green);
+      color:#fff;
+    }
+
+    .whats-btn:hover{
+      background:#1faa52;
+      transform:translateY(-2px);
+    }
+
+    nav{
+      background:#0f172a;
+      padding:12px;
+    }
+
+    .nav-inner{
+      max-width:1200px;
+      margin:auto;
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+
+    nav a{
+      color:#fff;
+      text-decoration:none;
+      font-weight:bold;
+      padding:10px 15px;
+      border-radius:10px;
+      transition:.25s;
+    }
+
+    nav a:hover{
+      background:var(--red);
+    }
+
+    /* HERO */
+    .hero{
+      background:
+        linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)),
+        url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1400&q=80') center/cover;
+      min-height:380px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:30px 18px;
+      text-align:center;
+      color:#fff;
+    }
+
+    .hero-box{
+      max-width:850px;
+      background:rgba(0,0,0,.38);
+      border:1px solid rgba(255,255,255,.18);
+      backdrop-filter:blur(6px);
+      padding:28px;
+      border-radius:22px;
+      box-shadow:var(--shadow);
+    }
+
+    .hero h2{
+      font-size:2.2rem;
+      margin-bottom:12px;
+    }
+
+    .hero p{
+      font-size:1rem;
+      margin-bottom:18px;
+      line-height:1.5;
+    }
+
+    .hero-actions{
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .hero-actions button{
+      border:none;
+      padding:12px 20px;
+      border-radius:12px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:.25s;
+      font-size:1rem;
+    }
+
+    .hero-main-btn{
+      background:var(--green);
+      color:#fff;
+    }
+
+    .hero-main-btn:hover{
+      background:#1faa52;
+    }
+
+    .hero-secondary-btn{
+      background:#fff;
+      color:#111;
+    }
+
+    .hero-secondary-btn:hover{
+      transform:translateY(-2px);
+    }
+
+    /* OFERTA */
+    .offers{
+      max-width:1250px;
+      margin:25px auto 10px;
+      padding:0 15px;
+    }
+
+    .offer-box{
+      background:linear-gradient(90deg,#ffb703,#fb8500);
+      color:#fff;
+      padding:18px;
+      border-radius:16px;
+      text-align:center;
+      font-weight:bold;
+      box-shadow:var(--shadow);
+      font-size:1rem;
+    }
+
+    /* CONTROLS */
+    .controls{
+      max-width:1250px;
+      margin:25px auto;
+      padding:0 15px;
+      display:grid;
+      grid-template-columns:1.3fr 1fr 1fr;
+      gap:12px;
+    }
+
+    .controls input,.controls select{
+      width:100%;
+      padding:13px 14px;
+      border:1px solid #ddd;
+      border-radius:12px;
+      font-size:1rem;
+      background:#fff;
+      outline:none;
+    }
+
+    .controls input:focus,.controls select:focus{
+      border-color:var(--red);
+      box-shadow:0 0 0 4px rgba(217,4,41,.12);
+    }
+
+    /* QUICK FILTERS */
+    .quick-filters{
+      max-width:1250px;
+      margin:0 auto 15px;
+      padding:0 15px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .quick-filters button{
+      border:none;
+      background:#fff;
+      padding:10px 14px;
+      border-radius:999px;
+      box-shadow:0 4px 12px rgba(0,0,0,.06);
+      cursor:pointer;
+      font-weight:bold;
+      transition:.2s;
+    }
+
+    .quick-filters button:hover{
+      background:var(--red);
+      color:#fff;
+      transform:translateY(-2px);
+    }
+
+    /* SECTIONS */
+    .section-title{
+      max-width:1250px;
+      margin:30px auto 15px;
+      padding:0 15px;
+      color:var(--blue);
+      font-size:1.8rem;
+      border-left:6px solid var(--red);
+      padding-left:12px;
+    }
+
+    .products{
+      max-width:1250px;
+      margin:auto;
+      padding:0 15px 30px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:22px;
+    }
+
+    .card{
+      background:#fff;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      transition:.25s;
+      display:flex;
+      flex-direction:column;
+      position:relative;
+    }
+
+    .card:hover{
+      transform:translateY(-6px);
+    }
+
+    .card img{
+      width:100%;
+      height:250px;
+      object-fit:contain;
+      background:#fff;
+      padding:12px;
+    }
+
+    .badge-top{
+      position:absolute;
+      top:12px;
+      left:12px;
+      background:var(--yellow);
+      color:#111;
+      font-weight:bold;
+      font-size:.82rem;
+      padding:6px 10px;
+      border-radius:999px;
+      box-shadow:0 3px 10px rgba(0,0,0,.12);
+    }
+
+    .card-content{
+      padding:16px;
+      display:flex;
+      flex-direction:column;
+      flex:1;
+    }
+
+    .tag{
+      display:inline-block;
+      background:var(--blue);
+      color:#fff;
+      padding:5px 10px;
+      border-radius:999px;
+      font-size:.8rem;
+      margin-bottom:10px;
+    }
+
+    .original{
+      background:var(--red);
+      color:#fff;
+      padding:5px 10px;
+      border-radius:999px;
+      font-size:.75rem;
+      margin-left:6px;
+    }
+
+    .sale{
+      background:var(--yellow);
+      color:#111;
+      padding:5px 10px;
+      border-radius:999px;
+      font-size:.75rem;
+      margin-left:6px;
+      font-weight:bold;
+    }
+
+    .card h3{
+      font-size:1.08rem;
+      margin-bottom:8px;
+    }
+
+    .card p{
+      color:#555;
+      font-size:.95rem;
+      margin-bottom:10px;
+      line-height:1.4;
+      min-height:42px;
+    }
+
+    .price{
+      color:var(--red);
+      font-size:1.15rem;
+      font-weight:bold;
+      margin-bottom:12px;
+    }
+
+    .old-price{
+      color:#888;
+      text-decoration:line-through;
+      margin-left:8px;
+      font-size:.95rem;
+      font-weight:normal;
+    }
+
+    .card-buttons{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:auto;
+    }
+
+    .card button{
+      flex:1;
+      padding:11px;
+      border:none;
+      border-radius:12px;
+      font-size:.95rem;
+      font-weight:bold;
+      cursor:pointer;
+      transition:.25s;
+    }
+
+    .add-btn{
+      background:var(--red);
+      color:#fff;
+    }
+
+    .add-btn:hover{
+      background:var(--red-dark);
+    }
+
+    .buy-btn{
+      background:var(--green);
+      color:#fff;
+    }
+
+    .buy-btn:hover{
+      background:#1faa52;
+    }
+
+    /* CART SIDEBAR */
+    .cart-overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.45);
+      z-index:1998;
+      display:none;
+    }
+
+    .cart-sidebar{
+      position:fixed;
+      top:0;
+      right:-420px;
+      width:400px;
+      max-width:100%;
+      height:100vh;
+      background:#fff;
+      z-index:1999;
+      box-shadow:-10px 0 30px rgba(0,0,0,.18);
+      transition:.3s ease;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .cart-sidebar.open{
+      right:0;
+    }
+
+    .cart-header{
+      background:linear-gradient(90deg,var(--red),var(--blue));
+      color:#fff;
+      padding:18px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .cart-header h3{
+      font-size:1.2rem;
+    }
+
+    .close-cart{
+      background:#fff;
+      color:#111;
+      border:none;
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    .cart-body{
+      flex:1;
+      overflow:auto;
+      padding:15px;
+      background:#fafafa;
+    }
+
+    .empty-cart{
+      text-align:center;
+      color:#666;
+      padding:30px 10px;
+    }
+
+    .cart-item{
+      background:#fff;
+      border-radius:14px;
+      padding:12px;
+      box-shadow:0 4px 12px rgba(0,0,0,.06);
+      margin-bottom:12px;
+    }
+
+    .cart-item-top{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:8px;
+    }
+
+    .cart-item h4{
+      font-size:1rem;
+      color:#111;
+    }
+
+    .cart-item small{
+      color:#666;
+    }
+
+    .cart-item-actions{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+
+    .qty-box{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .qty-box button{
+      width:30px;
+      height:30px;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:bold;
+      background:#ececec;
+    }
+
+    .remove-btn{
+      background:#ffe3e3;
+      color:#b00020;
+      border:none;
+      border-radius:10px;
+      padding:8px 12px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    .cart-footer{
+      padding:16px;
+      border-top:1px solid #eee;
+      background:#fff;
+      box-shadow:0 -4px 12px rgba(0,0,0,.05);
+    }
+
+    .cart-summary{
+      margin-bottom:12px;
+      line-height:1.7;
+    }
+
+    .cart-summary strong{
+      color:var(--red);
+    }
+
+    .cart-footer-buttons{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .cart-footer-buttons button{
+      border:none;
+      padding:12px;
+      border-radius:12px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:.25s;
+    }
+
+    .checkout-btn{
+      background:var(--green);
+      color:#fff;
+    }
+
+    .checkout-btn:hover{
+      background:#1faa52;
+    }
+
+    .clear-btn{
+      background:#111;
+      color:#fff;
+    }
+
+    .clear-btn:hover{
+      opacity:.92;
+    }
+
+    /* FLOAT CART MINI */
+    .cart-mini{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      z-index:1500;
+      background:#111;
+      color:#fff;
+      padding:14px 16px;
+      border-radius:16px;
+      box-shadow:var(--shadow);
+      cursor:pointer;
+      min-width:220px;
+      transition:.25s;
+    }
+
+    .cart-mini:hover{
+      transform:translateY(-3px);
+    }
+
+    .cart-mini strong{
+      color:var(--yellow);
+    }
+
+    /* FLOAT WHATSAPP */
+    .whatsapp-float{
+      position:fixed;
+      left:20px;
+      bottom:20px;
+      width:58px;
+      height:58px;
+      border-radius:50%;
+      background:var(--green);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      font-size:1.6rem;
+      text-decoration:none;
+      box-shadow:var(--shadow);
+      z-index:1500;
+    }
+
+    /* FOOTER */
+    footer{
+      background:#0f172a;
+      color:#fff;
+      margin-top:30px;
+      padding:30px 20px;
+    }
+
+    .footer-inner{
+      max-width:1250px;
+      margin:auto;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;
+    }
+
+    .footer-box h4{
+      margin-bottom:10px;
+      color:#fff;
+    }
+
+    .footer-box p,.footer-box a{
+      color:#d9d9d9;
+      text-decoration:none;
+      line-height:1.7;
+      font-size:.95rem;
+    }
+
+    .footer-copy{
+      text-align:center;
+      margin-top:22px;
+      color:#cfcfcf;
+      font-size:.92rem;
+    }
+
+    @media(max-width:900px){
+      .controls{
+        grid-template-columns:1fr;
+      }
+      .topbar{
+        justify-content:center;
+        text-align:center;
+      }
+    }
+
+    @media(max-width:600px){
+      .hero{
+        min-height:300px;
+      }
+      .hero h2{
+        font-size:1.6rem;
+      }
+      .brand{
+        flex-direction:column;
+      }
+      .cart-mini{
+        right:10px;
+        bottom:10px;
+        min-width:auto;
+        font-size:.92rem;
+      }
+      .whatsapp-float{
+        left:10px;
+        bottom:10px;
+      }
+      .cart-sidebar{
+        width:100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <img src="https://cdn-icons-png.flaticon.com/512/53/53283.png" alt="FutZone Logo">
+        <div>
+          <h1>⚽ FutZone</h1>
+          <p>Camisas originales, tacos y accesorios de fútbol</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="header-btn whats-btn" onclick="goWhatsApp()">WhatsApp</button>
+        <button class="header-btn cart-open-btn" onclick="openCart()">Ver carrito</button>
+      </div>
+    </div>
+
+    <nav>
+      <div class="nav-inner">
+        <a href="#hombres">Hombres</a>
+        <a href="#mujeres">Mujeres</a>
+        <a href="#ninos">Niños</a>
+        <a href="#accesorios">Accesorios</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-box">
+      <h2>La tienda de fútbol que necesitas ⚽</h2>
+      <p>
+        Camisas originales de Costa Rica, Argentina, Real Madrid, Barcelona, tacos,
+        conjuntos y accesorios de fútbol. Compra rápido por WhatsApp o arma tu carrito.
+      </p>
+      <div class="hero-actions">
+        <button class="hero-main-btn" onclick="goWhatsApp()">Comprar por WhatsApp</button>
+        <button class="hero-secondary-btn" onclick="document.getElementById('hombres').scrollIntoView({behavior:'smooth'})">Ver productos</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFERTAS -->
+  <section class="offers">
+    <div class="offer-box">
+      🔥 OFERTA FUTZONE: 10% de descuento en compras de 2 o más productos + atención por WhatsApp 🔥
+    </div>
+  </section>
+
+  <!-- CONTROLES -->
+  <div class="controls">
+    <input type="text" id="searchInput" placeholder="Buscar camisa, tacos o accesorio...">
+    <select id="categoryFilter">
+      <option value="todos">Todas las categorías</option>
+      <option value="camisa">Camisas</option>
+      <option value="tacos">Tacos</option>
+      <option value="accesorios">Accesorios</option>
+    </select>
+    <select id="sortFilter">
+      <option value="default">Ordenar por</option>
+      <option value="priceAsc">Precio: menor a mayor</option>
+      <option value="priceDesc">Precio: mayor a menor</option>
+      <option value="nameAsc">Nombre A-Z</option>
+    </select>
+  </div>
+
+  <!-- FILTROS RÁPIDOS -->
+  <div class="quick-filters">
+    <button onclick="quickCategory('todos')">Todos</button>
+    <button onclick="quickCategory('camisa')">Camisas</button>
+    <button onclick="quickCategory('tacos')">Tacos</button>
+    <button onclick="quickCategory('accesorios')">Accesorios</button>
+  </div>
+
+  <!-- HOMBRES -->
+  <h2 class="section-title" id="hombres">Hombres</h2>
+  <section class="products" id="productsContainer">
+
+    <div class="card" data-name="Camisa Original Costa Rica Hombre" data-category="camisa" data-price="38000">
+      <div class="badge-top">Top venta</div>
+      <img src="https://d1qqtien6gys07.cloudfront.net/wp-content/uploads/2025/11/20250603-WC-COSTA-RICA1609-1-1024x576.jpg" alt="Costa Rica Hombre">
+      <div class="card-content">
+        <div>
+          <span class="tag">Camisa</span><span class="original">Original</span><span class="sale">Oferta</span>
+          <h3>Camisa Costa Rica Hombre</h3>
+          <p>Jersey original de la Selección de Costa Rica.</p>
+          <div class="price">₡38,000 <span class="old-price">₡42,000</span></div>
+        </div>
+        <div class="card-buttons">
+          <button class="add-btn" onclick="addToCart('Camisa Costa Rica Hombre',38000)">Agregar</button>
+          <button class="buy-btn" onclick="buyNow('Camisa Costa Rica Hombre')">WhatsApp</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-name="Camisa Original Argentina Hombre" data-category="camisa" data-price="40000">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.KTNSkc1zoVvBrTvEKOqSBQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Argentina Hombre">
+      <div class="card-content">
+        <div>
+          <span class="tag">Camisa</span><span class="original">Original</span>
+          <h3>Camisa Argentina Hombre</h3>
+          <p>Camisa oficial original de la selección argentina.</p>
+          <div class="price">₡40,000</div>
+        </div>
+        <div class="card-buttons">
+          <button class="add-btn" onclick="addToCart('Camisa Argentina Hombre',40000)">Agregar</button>
+          <button class="buy-btn" onclick="buyNow('Camisa Argentina Hombre')">WhatsApp</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-name="Camisa Original Real Madrid Hombre" data-category="camisa" data-price="42000">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.SClNy0qjP3OTYz41wljrqQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Real Madrid Hombre">
+      <div class="card-content">
+        <div>
+          <span class="tag">Camisa</span><span class="original">Original</span>
+          <h3>Camisa Real Madrid Hombre</h3>
+          <p>Jersey oficial original del club merengue.</p>
+          <div class="price">₡42,000</div>
+        </div>
+        <div class="card-buttons">
+          <button class="add-btn" onclick="addToCart('Camisa Real Madrid Hombre',42000)">Agregar</button>
+          <button class="buy-btn" onclick="buyNow('Camisa Real Madrid Hombre')">WhatsApp</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MUJERES -->
+    <div class="card" data-name="Camisa Original Costa Rica Mujer" data-category="camisa" data-price="38000">
+      <img src="https://www.kicks.cr/media/catalog/product/i/r/ir0318-1-apparel-photography-ecommerce-front_view-transparent.png?optimize=medium&bg-color=255,255,255&fit=bounds&height=&width=&canvas=:&format=jpeg" alt="Costa Rica Mujer">
+      <div class="card-content">
+        <div>
+          <span class="tag">Camisa</span><span class="original">Original</span>
+          <h3>Camisa Costa Rica Mujer</h3>
+          <p>Jersey original de Costa Rica en versión femenina.</p>
+          <div class="price">₡38,000</div>
+        </div>
+        <div class="card-buttons">
+          <button class="add-btn" onclick="addToCart('Camisa Costa Rica Mujer',38000)">Agregar</button>
+          <button class="buy-btn" onclick="buyNow('Camisa Costa Rica Mujer')">WhatsApp</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-name="Camisa Original Argentina Mujer" data-category="camisa" data-price="40000">
+      <img src="https://cdn11.bigcommerce.com/s-3stx4pub31/images/stencil/1920w/products/6633/19304/camiseta-argentina-women-edition-2022-qatar__28036.1657563885.jpg?c=2" alt="Argentina Mujer">
+      <div class="card-content">
+        <div>
+          <span class="tag">Camisa</span><span class="original">Original</span>
+          <h3>Camisa Argentina Mujer</h3>
+          <p>Camisa original de Argentina para mujer.</p>
+          <div class="price">₡40,000</div>
+        </div>
+        <div class="card-buttons">
+          <button class="add-btn" onclick="addToCart('Camisa Argentina Mujer',40000)">Agregar</button>
+          <button class="buy-btn" onclick="buyNow('Camisa Argentina Mujer')">WhatsApp</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-name="Camisa Original Barcelona Mujer" data-category="camisa" data-price="41000">
+      <img src="https://www.futboloo.com/image/catalog/cache/catalog/20250623SX/camiseta-barcelona-1-equipacion-2025-2026-azul-rojo-mujer-001-futboloo-800x800.webp" alt="Barcelona Mujer">
+      <div class="card-content">
+        <div>
+          <span class="tag">Camisa</span><span class="original">Original</span>
+          <h3>Camisa Barcelona Mujer</h3>
+          <p>Jersey oficial original del FC Barcelona.</p>
+          <div class="price">₡41,000</div>
+        </div>
+        <div class="card-buttons">
+          <button class="add-btn" onclick="addToCart('Camisa Barcelona Mujer',41000)">Agregar</button>
+          <button class="buy-btn" onclick="buyNow('Camisa Barcelona Mujer')">WhatsApp</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- NIÑOS -->
+    <div class="card" data-name="Camisa Original Costa Rica Niño" data-category="camisa" data-price="30000">
+      <img src="https://www.camisetasclubes.com/shop/images/2025/Costa-Rica-Camiseta-home-25-Ninos.jpg" alt="Costa Rica Niño">
+      <div class="card-content">
+        <div>
+          <span class="tag">Camisa</span><span class="original">Original</span>
+          <h3>Camisa Costa Rica Niño</h3>
+          <p>Camisa original de la Sele para niño.</p>
+          <div class="price">₡30,000</div>
+        </div>
+        <div class="card-buttons">
+          <button class="add-btn" onclick="addToCart('Camisa Costa Rica Niño',30000)">Agregar</button>
+          <button class="buy-btn" onclick="buyNow('Camisa Costa Rica Niño')">WhatsApp</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-name="Camisa Original Argentina Niño" data-category="camisa" data-price="31000">
+      <img src="https://www.camisetafutbolshop.com/wp-content/uploads/2024/04/Camisetas-de-futbol-Argentina-Ninos-1a-equipacion-3-estrellas-2024.png" alt="Argentina Niño">
+      <div class="card-content">
+        <div>
+          <span class="tag">Camisa</span><span class="original">Original</span>
+          <h3>Camisa Argentina Niño</h3>
+          <p>Versión infantil oficial de Argentina.</p>
+          <div class="price">₡31,000</div>
+        </div>
+        <div class="card-buttons">
+          <button class="add-btn" onclick="addToCart('Camisa Argentina Niño',31000)">Agregar</button>
+          <button class="buy-btn" onclick="buyNow('Camisa Argentina Niño')">WhatsApp</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-name="Camisa Original Real Madrid Niño" data-category="camisa" data-price="32000">
+      <img src="https://media.futbolmania.com/media/catalog/product/cache/1/thumbnail/9df78eab33525d08d6e5fb8d27136e95/I/T/IT5186_camiseta-color-blanco-adidas-real-madrid-nino-2024-2025_1_completa-frontal.jpg" alt="Real Madrid Niño">
+      <div class="card-content">
+        <div>
+          <span class="tag">Camisa</span><span class="original">Original</span>
+          <h3>Camisa Real Madrid Niño</h3>
+          <p>Jersey oficial original para pequeños fans.</p>
+          <div class="price">₡32,000</div>
+        </div>
+        <div class="card-buttons">
+          <button class="add-btn" onclick="addToCart('Camisa Real Madrid Niño',32000)">Agregar</button>
+          <button class="buy-btn" onclick="buyNow('Camisa Real Madrid Niño')">WhatsApp</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCESORIOS -->
+    <div class="card" data-name="Conjunto Adidas" data-category="accesorios" data-price="28000">
+      <img src="https://siman.vtexassets.com/arquivos/ids/5842258/104619989_3.jpg?v=638533085137700000" alt="Conjunto Adidas">
+      <div class="card-content">
+        <div>
+          <span class="tag">Accesorio</span>
+          <h3>Conjunto Adidas</h3>
+          <p>Conjunto deportivo Adidas ideal para entrenar o usar casual.</p>
+          <div class="price">₡28,000</div>
+        </div>
+        <div class="card-buttons">
+          <button class="add-btn" onclick="addToCart('Conjunto Adidas',28000)">Agregar</button>
+          <button class="buy-btn" onclick="buyNow('Conjunto Adidas')">WhatsApp</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-name="Conjunto Nike" data-category="accesorios" data-price="30000">
+      <img src="https://media.futbolmania.com/media/catalog/product/cache/1/image/0f330055bc18e2dda592b4a7c3a0ea22/C/J/CJ2034-480_imagen-de-la-sudadera-paseo-chandal-mujer-Nike-Sportswear-2020-azul_1_frontal.jpg" alt="Conjunto Nike">
+      <div class="card-content">
+        <div>
+          <span class="tag">Accesorio</span>
+          <h3>Conjunto Nike</h3>
+          <p>Conjunto deportivo Nike cómodo y moderno para entrenamiento o uso casual.</p>
+          <div class="price">₡30,000</div>
+        </div>
+        <div class="card-buttons">
+          <button class="add-btn" onclick="addToCart('Conjunto Nike',30000)">Agregar</button>
+          <button class="buy-btn" onclick="buyNow('Conjunto Nike')">WhatsApp</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-name="Tacos Adidas" data-category="tacos" data-price="48000">
+      <img src="https://www.tacosmagista.com/15420-thickbox_default/tacos-adidas-x-crazyfast-messi1-fg-rojo-blanco.jpg" alt="Tacos Adidas">
+      <div class="card-content">
+        <div>
+          <span class="tag">Tacos</span>
+          <h3>Tacos Adidas</h3>
+          <p>Tacos Adidas de alto rendimiento para fútbol, cómodos y ligeros.</p>
+          <div class="price">₡48,000</div>
+        </div>
+        <div class="card-buttons">
+          <button class="add-btn" onclick="addToCart('Tacos Adidas',48000)">Agregar</button>
+          <button class="buy-btn" onclick="buyNow('Tacos Adidas')">WhatsApp</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-name="Tacos Nike" data-category="tacos" data-price="55000">
+      <img src="https://static.nike.com/a/images/c_limit,w_592,f_auto/t_product_v1/2ab48664-37fd-429c-99c7-15ecf70ea120/tacos-de-f%C3%BAtbol-fg-high-mercurial-superfly-9-elite-j49dKx.png" alt="Tacos Nike">
+      <div class="card-content">
+        <div>
+          <span class="tag">Tacos</span>
+          <h3>Tacos Nike</h3>
+          <p>Tacos Nike Mercurial de alto rendimiento, ligeros y cómodos para jugar fútbol.</p>
+          <div class="price">₡55,000</div>
+        </div>
+        <div class="card-buttons">
+          <button class="add-btn" onclick="addToCart('Tacos Nike',55000)">Agregar</button>
+          <button class="buy-btn" onclick="buyNow('Tacos Nike')">WhatsApp</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-name="Bolso de Fútbol" data-category="accesorios" data-price="22000">
+      <img src="https://i5.walmartimages.com.mx/mg/gm/3pp/asr/3e38d01d-318a-4a77-b17d-80ac2d846634.9c2f011d683fc97f327e9dec2f19972b.jpeg?odnHeight=2000&odnWidth=2000&odnBg=ffffff" alt="Bolso de Fútbol">
+      <div class="card-content">
+        <div>
+          <span class="tag">Accesorio</span>
+          <h3>Bolso de Fútbol</h3>
+          <p>Bolso deportivo ideal para llevar tacos, ropa y accesorios de entrenamiento.</p>
+          <div class="price">₡22,000</div>
+        </div>
+        <div class="card-buttons">
+          <button class="add-btn" onclick="addToCart('Bolso de Fútbol',22000)">Agregar</button>
+          <button class="buy-btn" onclick="buyNow('Bolso de Fútbol')">WhatsApp</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-name="Balón de Fútbol Trionda" data-category="accesorios" data-price="18000">
+      <img src="https://static.futbolfactory.es/products/255799_1.jpg" alt="Balón de Fútbol Trionda">
+      <div class="card-content">
+        <div>
+          <span class="tag">Accesorio</span>
+          <h3>Balón de Fútbol Trionda</h3>
+          <p>Balón de fútbol Trionda ideal para entrenamientos y partidos recreativos.</p>
+          <div class="price">₡18,000</div>
+        </div>
+        <div class="card-buttons">
+          <button class="add-btn" onclick="addToCart('Balón de Fútbol Trionda',18000)">Agregar</button>
+          <button class="buy-btn" onclick="buyNow('Balón de Fútbol Trionda')">WhatsApp</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- MINI CARRITO -->
+  <div class="cart-mini" onclick="openCart()" id="cartMini">
+    🛒 <strong>Carrito</strong><br>
+    0 productos | ₡0
+  </div>
+
+  <!-- WHATSAPP FLOTANTE -->
+  <a class="whatsapp-float" href="https://wa.me/50670727252?text=Hola%20quiero%20informaci%C3%B3n%20sobre%20productos%20de%20FutZone" target="_blank">💬</a>
+
+  <!-- OVERLAY -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+  <!-- SIDEBAR CARRITO -->
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>🛒 Tu carrito</h3>
+      <button class="close-cart" onclick="closeCart()">✕</button>
+    </div>
+
+    <div class="cart-body" id="cartItemsContainer">
+      <div class="empty-cart">Tu carrito está vacío.</div>
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-summary">
+        <div><strong>Productos:</strong> <span id="cartCount">0</span></div>
+        <div><strong>Total:</strong> <span id="cartTotal">₡0</span></div>
+      </div>
+
+      <div class="cart-footer-buttons">
+        <button class="checkout-btn" onclick="checkoutWhatsApp()">Finalizar por WhatsApp</button>
+        <button class="clear-btn" onclick="clearCart()">Vaciar carrito</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-box">
+        <h4>FutZone</h4>
+        <p>Tienda online de camisas originales, tacos y accesorios de fútbol. Compra rápido por WhatsApp.</p>
+      </div>
+
+      <div class="footer-box">
+        <h4>Categorías</h4>
+        <p><a href="#hombres">Hombres</a></p>
+        <p><a href="#mujeres">Mujeres</a></p>
+        <p><a href="#ninos">Niños</a></p>
+        <p><a href="#accesorios">Accesorios</a></p>
+      </div>
+
+      <div class="footer-box">
+        <h4>Contacto</h4>
+        <p>WhatsApp: 7072-7252</p>
+        <p>Costa Rica</p>
+        <p>Atención rápida por mensaje</p>
+      </div>
+    </div>
+
+    <div class="footer-copy">
+      © 2026 FutZone - Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <script>
+    const phoneNumber = "50670727252";
+    const cart = [];
+
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const sortFilter = document.getElementById("sortFilter");
+    const cartMini = document.getElementById("cartMini");
+    const cartSidebar = document.getElementById("cartSidebar");
+    const cartOverlay = document.getElementById("cartOverlay");
+    const cartItemsContainer = document.getElementById("cartItemsContainer");
+    const cartCountEl = document.getElementById("cartCount");
+    const cartTotalEl = document.getElementById("cartTotal");
+    const productsContainer = document.getElementById("productsContainer");
+
+    function formatCRC(value){
+      return "₡" + value.toLocaleString("es-CR");
+    }
+
+    function openCart(){
+      cartSidebar.classList.add("open");
+      cartOverlay.style.display = "block";
+    }
+
+    function closeCart(){
+      cartSidebar.classList.remove("open");
+      cartOverlay.style.display = "none";
+    }
+
+    function goWhatsApp(){
+      const msg = "Hola, quiero información sobre productos de FutZone";
+      window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function buyNow(product){
+      const msg = `Hola, quiero comprar: ${product}`;
+      window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function addToCart(name, price){
+      const existing = cart.find(item => item.name === name);
+      if(existing){
+        existing.qty += 1;
+      }else{
+        cart.push({ name, price, qty:1 });
+      }
+      renderCart();
+      openCart();
+    }
+
+    function changeQty(name, amount){
+      const item = cart.find(p => p.name === name);
+      if(!item) return;
+      item.qty += amount;
+      if(item.qty <= 0){
+        removeItem(name);
+        return;
+      }
+      renderCart();
+    }
+
+    function removeItem(name){
+      const index = cart.findIndex(item => item.name === name);
+      if(index !== -1){
+        cart.splice(index,1);
+      }
+      renderCart();
+    }
+
+    function clearCart(){
+      cart.length = 0;
+      renderCart();
+    }
+
+    function renderCart(){
+      if(cart.length === 0){
+        cartItemsContainer.innerHTML = `<div class="empty-cart">Tu carrito está vacío.</div>`;
+      }else{
+        cartItemsContainer.innerHTML = cart.map(item => `
+          <div class="cart-item">
+            <div class="cart-item-top">
+              <div>
+                <h4>${item.name}</h4>
+                <small>${formatCRC(item.price)} c/u</small>
+              </div>
+              <strong>${formatCRC(item.price * item.qty)}</strong>
+            </div>
+
+            <div class="cart-item-actions">
+              <div class="qty-box">
+                <button onclick="changeQty('${item.name.replace(/'/g, "\\'")}', -1)">−</button>
+                <strong>${item.qty}</strong>
+                <button onclick="changeQty('${item.name.replace(/'/g, "\\'")}', 1)">+</button>
+              </div>
+
+              <button class="remove-btn" onclick="removeItem('${item.name.replace(/'/g, "\\'")}')">Eliminar</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const totalItems = cart.reduce((acc,item)=>acc+item.qty,0);
+      const totalPrice = cart.reduce((acc,item)=>acc + item.price*item.qty,0);
+
+      cartCountEl.textContent = totalItems;
+      cartTotalEl.textContent = formatCRC(totalPrice);
+
+      cartMini.innerHTML = `🛒 <strong>Carrito</strong><br>${totalItems} productos | ${formatCRC(totalPrice)}`;
+    }
+
+    function checkoutWhatsApp(){
+      if(cart.length === 0){
+        alert("Tu carrito está vacío.");
+        return;
+      }
+
+      let msg = "Hola, quiero hacer este pedido en FutZone:%0A%0A";
+
+      cart.forEach(item=>{
+        msg += `• ${item.name} x${item.qty} - ${formatCRC(item.price * item.qty)}%0A`;
+      });
+
+      const total = cart.reduce((acc,item)=>acc + item.price*item.qty,0);
+      msg += `%0ATotal: ${formatCRC(total)}`;
+
+      window.open(`https://wa.me/${phoneNumber}?text=${msg}`, "_blank");
+    }
+
+    function filterProducts(){
+      const searchValue = searchInput.value.toLowerCase();
+      const categoryValue = categoryFilter.value;
+      const cards = [...productsContainer.querySelectorAll(".card")];
+
+      cards.forEach(card=>{
+        const name = card.dataset.name.toLowerCase();
+        const category = card.dataset.category;
+        const matchesSearch = name.includes(searchValue);
+        const matchesCategory = categoryValue === "todos" || category === categoryValue;
+
+        if(matchesSearch && matchesCategory){
+          card.style.display = "flex";
+        }else{
+          card.style.display = "none";
+        }
+      });
+    }
+
+    function sortProducts(){
+      const value = sortFilter.value;
+      const cards = [...productsContainer.querySelectorAll(".card")];
+
+      cards.sort((a,b)=>{
+        const nameA = a.dataset.name.toLowerCase();
+        const nameB = b.dataset.name.toLowerCase();
+        const priceA = Number(a.dataset.price || 0);
+        const priceB = Number(b.dataset.price || 0);
+
+        if(value === "priceAsc") return priceA - priceB;
+        if(value === "priceDesc") return priceB - priceA;
+        if(value === "nameAsc") return nameA.localeCompare(nameB);
+        return 0;
+      });
+
+      cards.forEach(card=>productsContainer.appendChild(card));
+    }
+
+    function quickCategory(category){
+      categoryFilter.value = category;
+      filterProducts();
+      window.scrollTo({ top: document.querySelector(".controls").offsetTop - 90, behavior: "smooth" });
+    }
+
+    searchInput.addEventListener("input", filterProducts);
+    categoryFilter.addEventListener("change", filterProducts);
+    sortFilter.addEventListener("change", sortProducts);
+
+    renderCart();
+  </script>
+</body>
+</html>
